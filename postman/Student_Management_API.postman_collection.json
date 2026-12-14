@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "Student Management System API (v1)",
+    "description": "Postman collection covering Health, Student CRUD, Search, Pagination, Courses, and Enrollments.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/stats"
+      }
+    },
+    {
+      "name": "List Students (Search + Pagination)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students?search=&page=1&limit=10"
+      }
+    },
+    {
+      "name": "Get Student by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/1"
+      }
+    },
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_code\": \"STU2026099\",\n  \"first_name\": \"Aarav\",\n  \"last_name\": \"Sharma\",\n  \"email\": \"aarav.new@example.com\",\n  \"phone\": \"9876543210\",\n  \"department\": \"Computer Science\",\n  \"year_of_study\": 2,\n  \"status\": \"active\"\n}"
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_code\": \"STU2026001\",\n  \"first_name\": \"Aarav\",\n  \"last_name\": \"Sharma\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"phone\": \"9876543299\",\n  \"department\": \"Computer Science\",\n  \"year_of_study\": 3,\n  \"status\": \"active\"\n}"
+        },
+        "url": "{{baseUrl}}/students/1"
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/students/99"
+      }
+    },
+    {
+      "name": "List Courses",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/courses"
+      }
+    },
+    {
+      "name": "Create Course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"course_code\": \"CS410\",\n  \"course_name\": \"Cloud Systems Engineering\",\n  \"department\": \"Computer Science\",\n  \"credits\": 4\n}"
+        },
+        "url": "{{baseUrl}}/courses"
+      }
+    },
+    {
+      "name": "Enroll Student in Course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": 1,\n  \"course_id\": 3,\n  \"enrolled_on\": \"2026-02-01\",\n  \"status\": \"enrolled\"\n}"
+        },
+        "url": "{{baseUrl}}/enrollments"
+      }
+    }
+  ]
+}
